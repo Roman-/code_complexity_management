@@ -79,5 +79,11 @@ The tests build a git repository with a known history and run the scripts agains
 
 ## Sources
 
-- Vlad Khononov, *Balancing Coupling in Software Design* (2024), and SE Radio episode 662. Edited transcript: `history/sources/khononov-coupling.md`.
-- Artur Dumchev, "Agentic Development, or How to Write Code Now" (2026). Translation: `history/sources/dumchev-agentic-dev.md`.
+- Vlad Khononov, *Balancing Coupling in Software Design* (2024), and SE Radio episode 662, on complexity versus modularity:
+  - original podcast: <https://se-radio.net/2025/04/se-radio-662-vlad-khononov-on-balancing-coupling-in-software-design/>
+  - compiled text: <https://gist.github.com/Roman-/efa62e913190a1df27986b6ae42a6a2f>
+  - local copy: `history/sources/khononov-coupling.md`
+- Artur Dumchev, "Поэзия агентной разработки, или как теперь писать код" (Habr, 2026):
+  - original, in Russian: <https://habr.com/ru/articles/1092802/>
+  - compiled text: <https://gist.github.com/Roman-/9fb751abb9541c6c249c7fd633386b3b>
+  - local copy: `history/sources/dumchev-agentic-dev.md`
