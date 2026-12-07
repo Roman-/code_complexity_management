@@ -1,0 +1,4 @@
+# Files that quote the private repository used in a dry run. Kept locally, never pushed.
+history/private/
+__pycache__/
+*.pyc

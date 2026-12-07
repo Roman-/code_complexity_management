@@ -1,0 +1,11 @@
+{
+  "name": "code-complexity-management",
+  "version": "0.1.0",
+  "description": "Keep agent-written code manageable. Audits a repo, directory or git range for unbalanced coupling, and backs every claim with evidence that a script and a fresh agent check.",
+  "author": {
+    "name": "Roman Strakhov"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/Roman-/code_complexity_management",
+  "keywords": ["coupling", "modularity", "architecture", "complexity", "audit", "agentic-development"]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "code-complexity-management",
+  "description": "Tools for keeping agent-written code manageable.",
+  "owner": {
+    "name": "Roman Strakhov"
+  },
+  "plugins": [
+    {
+      "name": "code-complexity-management",
+      "source": "./",
+      "description": "Coupling audit for agent-written code, with mechanical evidence checks and a fresh-agent verifier."
+    }
+  ]
+}
