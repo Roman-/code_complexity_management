@@ -120,8 +120,10 @@ def norm_line(s):
     return norm(s).rstrip(",;{ ")
 
 
-def hashes_in(s):
-    return [h for h in HASH.findall(s) if re.search(r"\d", h) and not h.isdigit()]
+def hashes_in(s, exists):
+    """Commit hashes cited in s. A token of only digits or only letters may be a number or a word,
+    so it counts only if it names a commit: about 1 abbreviated hash in 27 is all digits."""
+    return [h for h in HASH.findall(s) if (re.search(r"\d", h) and re.search(r"[a-f]", h)) or exists(h)]
 
 
 def sections(text):
@@ -177,7 +179,7 @@ def check_hashes(c, text):
     # Hashes inside quoted code are data, not citations: scan prose, bare-hash spans and git commands only.
     keep = lambda m: m.group(0) if re.match(r"[0-9a-f]{7,40}\b", m.group(1)) or m.group(1).startswith("git ") else " "
     scannable = re.sub(r"`([^`\n]*)`", keep, text)
-    for h in sorted(set(hashes_in(scannable))):
+    for h in sorted(set(hashes_in(scannable, c.commit_exists))):
         if not c.commit_exists(h):
             c.fail(f"no such commit: {h}. Was it copied from somewhere other than this repository's history?")
         elif h[:7] in c.in_range:
@@ -191,7 +193,7 @@ def check_measured(c, i, vol, end_files, finding=True):
             c.fail(f"{i}: write measured volatility as volatility.py's 'report as' line: "
                    "'measured: N days (hashes) over `path:start-end`', one per end")
         for s in SHORT_MEASURED.finditer(vol):
-            n, hashes = int(s.group(1)), hashes_in(s.group(2))
+            n, hashes = int(s.group(1)), hashes_in(s.group(2), c.commit_exists)
             for h in hashes:
                 if not c.commit_exists(h):
                     c.fail(f"{i}: no such commit: {h}")
@@ -202,7 +204,7 @@ def check_measured(c, i, vol, end_files, finding=True):
     best = 0
     for s in segs:
         n, listed, path, a, b = int(s.group(1)), s.group(2) or "", s.group(3), int(s.group(4)), int(s.group(5))
-        hashes = hashes_in(listed)
+        hashes = hashes_in(listed, c.commit_exists)
         best = max(best, n)
         if end_files and not any(path == e or path.startswith(e.rstrip("/") + "/") for e in end_files):
             c.fail(f"{i}: volatility measured over {path}, which is not one of the ends")
@@ -277,7 +279,7 @@ def check_finding(c, i, body):
         if not re.search(r"[\"“].+[\"”]", hist):
             c.fail(f"finding {i}: History from the user needs their words in quotes")
     else:
-        hashes = hashes_in(hist)
+        hashes = hashes_in(hist, c.commit_exists)
         if not hashes:
             c.fail(f"finding {i}: History needs a commit that changed both ends, or 'user: \"their words\"'"
                    " (a hypothetical change makes it a Question)")

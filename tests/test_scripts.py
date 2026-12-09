@@ -13,6 +13,9 @@ sys.path.insert(0, HERE)
 import fixture  # noqa: E402
 
 SCRIPTS = os.path.join(HERE, "..", "skills", "coupling-audit", "scripts")
+sys.path.insert(0, SCRIPTS)
+import check_report  # noqa: E402
+
 REPO = None
 _tmp = None
 
@@ -256,6 +259,12 @@ class CheckReportTest(unittest.TestCase):
     def test_hash_from_the_environment(self):
         # the v1 dry run cited the session directory's prefix as a commit
         self.assertFails(good_report().replace(h("co200"), "49eeccce", 1), "no such commit: 49eeccce")
+
+    def test_hash_of_only_digits_or_letters(self):
+        # The fixture's hashes change daily, and on some days a cited one is all digits: test the rule directly.
+        commits = {"2726221", "deadbee"}
+        found = check_report.hashes_in("2726221 deadbee abc1234 1234567 defaced", commits.__contains__)
+        self.assertEqual(found, ["2726221", "deadbee", "abc1234"])
 
     def test_quote_on_the_wrong_line(self):
         self.assertFails(good_report().replace(f"{fixture.RULES}:41`", f"{fixture.RULES}:44`"),
